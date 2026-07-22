@@ -1,0 +1,27 @@
+services:
+  database:
+    image: mysql:8.4
+    container_name: ticketing-database
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: glpi
+      MYSQL_USER: glpi
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - database_data:/var/lib/mysql
+
+  glpi:
+    image: glpi/glpi:latest
+    container_name: ticketing-app
+    restart: unless-stopped
+    depends_on:
+      - database
+    ports:
+      - "8080:80"
+    volumes:
+      - glpi_data:/var/glpi
+
+volumes:
+  database_data:
+  glpi_data:
